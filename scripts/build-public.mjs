@@ -7,6 +7,7 @@ if(catalogue.items.length!==459||catalogue.items.some(i=>!i.modelCid||!i.preview
 const serialized=JSON.stringify(catalogue,null,2);
 if(/\/Users\/|localhost|127\.0\.0\.1|PINATA_JWT/.test(serialized))throw new Error('Private fields in public catalogue');
 for(const file of ['index.html','style.css'])await cp(`public/${file}`,`${output}/${file}`);
+await cp('public/integrations', `${output}/integrations`, {recursive:true});
 await build({entryPoints:['public/app.js'],bundle:true,splitting:true,format:'esm',platform:'browser',minify:true,outdir:`${output}/assets`,entryNames:'app',chunkNames:'[name]-[hash]',legalComments:'eof'});
 await mkdir(`${output}/licenses`,{recursive:true});
 await cp('node_modules/three/LICENSE',`${output}/licenses/three.txt`);
