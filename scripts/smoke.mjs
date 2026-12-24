@@ -15,7 +15,7 @@ try {
  await page.goto(base);await page.locator('.asset-card').first().waitFor();
  await page.waitForFunction(()=>document.getElementById('viewer-status').hidden,{timeout:60000});
  assert.equal(await page.locator('.asset-card').count(),60);
- assert.match(await page.locator('#result-count').innerText(),/459/);
+ assert.match(await page.locator('#result-count').innerText(),/386/);
  assert.match(await page.locator('#animation-credit').innerText(),/Quaternius/);
  assert.equal(await page.locator('#animation option').count(),6);
  const before=await page.locator('#canvas-mount').screenshot();await page.waitForTimeout(650);const after=await page.locator('#canvas-mount').screenshot();assert(!before.equals(after),'Animation changes the rendered pose');
@@ -31,7 +31,7 @@ try {
  await page.locator('#wire').click();assert.equal(await page.locator('#wire').getAttribute('aria-pressed'),'true');await page.locator('#wire').click();
  await page.locator('#skeleton').click();await page.locator('#skeleton').click();await page.locator('#play').click();
  await page.locator('#focus-mode').click();assert(await page.locator('body').evaluate(e=>e.classList.contains('focus')));await page.locator('#grid-mode').click();
- await page.locator('#local-filter').click();assert.match(await page.locator('#result-count').innerText(),/459/);
+ await page.locator('#local-filter').click();assert.match(await page.locator('#result-count').innerText(),/386/);
  await page.locator('#search').fill('NOT_A_REAL_ASSET_XYZ');assert(await page.locator('#empty').isVisible());await page.locator('#reset-filters').click();
  await page.locator('.card-preview').nth(1).click();await page.waitForFunction(()=>document.getElementById('viewer-status').hidden);
  const download=page.waitForEvent('download');await page.locator('#export').click();const downloaded=await download;const exported=JSON.parse(await readFile(await downloaded.path(),'utf8'));assert(Object.values(exported.reviews).some(r=>r.rating===5));assert(exported.credits.every(c=>c.author&&c.license));

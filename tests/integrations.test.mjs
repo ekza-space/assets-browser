@@ -10,7 +10,9 @@ const rows = window.ekzaGallery
 const byKey = new Map(JSON.parse(read('catalog/manifest.json')).items.map(item => [item.key,item]))
 
 test('every integration has one library entry, a creator and a published model', () => {
-  assert.equal(rows.length,459)
+  const retired = new Set(JSON.parse(read('catalog/retired-ids.json')))
+  assert.equal(rows.length,386)
+  assert.ok(rows.every(row => !retired.has(row.id)))
   assert.equal(new Set(rows.map(item => item.key)).size,byKey.size)
   assert.equal(new Set(rows.map(item => item.model)).size,rows.length)
   for (const row of rows) {
@@ -26,7 +28,7 @@ test('every integration has one library entry, a creator and a published model',
   }
 })
 test('OMOBA distinguishes game assets from approvals', () => {
-  assert.equal(rows.filter(item=>item.omoba).length,16)
-  assert.equal(rows.filter(item=>item.omoba==='bundled').length,15)
+  assert.equal(rows.filter(item=>item.omoba).length,15)
+  assert.equal(rows.filter(item=>item.omoba==='bundled').length,14)
   assert.equal(rows.find(item=>item.omoba==='approved').name,'EYEWizard')
 })

@@ -14,6 +14,9 @@ from urllib.parse import unquote, urlsplit
 ROOT = Path(__file__).resolve().parent
 DEFAULT_LIBRARY = Path.home() / 'Yandex.Disk.localized/models/opensourceavatars'
 
+# The source archive also contains retired records. Never expose their files.
+RETIRED_IDS = frozenset(json.loads((ROOT / 'catalog/retired-ids.json').read_text()))
+
 class Catalog:
     def __init__(self, library, data):
         self.library = Path(library).resolve()
@@ -33,6 +36,8 @@ class Catalog:
         manifest = json.loads((self.library / 'manifest.json').read_text())
         items, files = [], {}
         for source in manifest['avatars']:
+            if source['id'] in RETIRED_IDS:
+                continue
             item = {k: source.get(k) for k in ('id', 'name', 'author', 'license', 'collection_id', 'collection_name', 'description', 'tags', 'source_url', 'model_file_url', 'format')}
             # Collection prefix avoids collisions between upstream collections.
             item['key'] = source['collection_id'] + ':' + source['id']

@@ -6,7 +6,9 @@ import {homedir} from 'node:os';
 import Hash from 'ipfs-only-hash';
 const catalog=JSON.parse(await readFile('data/publication/catalog.json','utf8'));
 const receipts=JSON.parse(await readFile('data/publication/receipts.json','utf8'));
-if(catalog.items.length!==459)throw new Error(`Only ${catalog.items.length}/459 assets published`);
+const retired=new Set(JSON.parse(await readFile('catalog/retired-ids.json','utf8')));
+if(catalog.items.some(item=>retired.has(item.id)))throw new Error('Retired model in publication');
+if(catalog.items.length!==386)throw new Error(`Only ${catalog.items.length}/386 assets published`);
 const source=JSON.parse(await readFile(join(process.env.ASSETS_LIBRARY||join(homedir(),'Yandex.Disk.localized/models/opensourceavatars'),'manifest.json'),'utf8'));
 const originals=new Map(source.avatars.map(i=>[`${i.collection_id}:${i.id}`,i]));
 for(const item of catalog.items){delete item.local;item.available=true;item.sourceModelUrl=originals.get(item.key).model_file_url;if(!item.author||!item.license||!item.modelCid||!item.previewCid)throw new Error('Incomplete provenance');}

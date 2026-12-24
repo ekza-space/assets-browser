@@ -28,7 +28,7 @@ The default source is `~/Yandex.Disk.localized/models/opensourceavatars`, or
 
 ## Browse and curate
 
-- 459 available VRMs, including VRM 0.x and 1.0, with transparent PNG previews.
+- 386 available VRMs, including VRM 0.x and 1.0, with transparent PNG previews.
 - English by default; EN / 中文 / RU preference persists across reloads.
 - Source collection names are provenance, **not our taxonomy**. All assets start
   unclassified (`classification: null`); future types can be assigned independently.
